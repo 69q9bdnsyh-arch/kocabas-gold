@@ -84,7 +84,7 @@
   .ticker .tick-src{margin-left:auto}
   .ticker:hover b{color:var(--gold-pale)}
 
-  .hero-photo{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:60% 50%;
+  .hero-photo{position:absolute;top:0;right:0;width:56%;height:100%;object-fit:cover;object-position:50% 25%;
     -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%);opacity:.92}
   .hero .wrap{position:relative;z-index:1}
   @media (prefers-reduced-motion:no-preference){
@@ -230,7 +230,7 @@
 
 <main>
   <section class="slide hero" id="giris" aria-labelledby="t1">
-    <img class="hero-photo" src="img/hero.jpg" alt="Siyah zemin üzerinde iki altın yüzük" fetchpriority="high">
+    <video class="hero-photo" id="hero-video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-label="Pırlanta takılar takmış, siyah elbiseli bir kadın"><source src="video/hero.mp4" type="video/mp4"></video>
     <div class="wrap">
       <div>
         <h1 id="t1"><span class="metal">Kocabaş</span>
@@ -386,6 +386,7 @@
 
 <script src="js/socket.io.min.js"></script>
 <script>
+  { const v = document.getElementById('hero-video'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } }
   const now = new Date();
   document.getElementById('yil').textContent = now.getFullYear();
   document.getElementById('board-date').textContent =

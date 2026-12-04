@@ -20,3 +20,6 @@ Tüm fotoğraflar Unsplash Lisansı ile (ücretsiz, ticari kullanım serbest):
 - pirlanta-2.jpg: Sabrianna — https://unsplash.com/photos/q_sPpAv0MXE
 - carsi.jpg: Lothar Boris Piltz — https://unsplash.com/photos/eh2DfOJWt0k
 - yildonumu.jpg: Cornelia Ng — https://unsplash.com/photos/zZLhoEwGCeM
+
+## Video
+- video/hero.mp4: Ali Usman, Pexels Lisansı (ücretsiz, ticari kullanım serbest) — https://www.pexels.com/video/elegant-woman-wearing-luxury-jewelry-indoors-31405445/
