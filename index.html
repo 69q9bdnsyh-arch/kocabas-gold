@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kocabaş Gold · Kapalıçarşı</title>
+<meta name="description" content="Kapalıçarşı'da kuyumcu Kocabaş Gold: bilezik, yüzük, kolye, ziynet altını ve pırlanta.">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Yön: "Gece vitrini: sıcak siyah zemin, bordo ışık, metalik altın tek vurgu; her slayt bir vitrin camı." */
+  :root{
+    --black:#0E0C0B;
+    --black-2:#171311;
+    --bordeaux:#5E0F17;
+    --bordeaux-glow:#8A1724;
+    --gold:#D4A93C;
+    --gold-pale:#F1D58A;
+    --gold-deep:#8C6516;
+    --text:#EDE6DA;
+    --muted:#A89F92;
+    --line:rgba(212,169,60,.22);
+    --metal:linear-gradient(100deg,#8C6516 0%,#F1D58A 28%,#D4A93C 46%,#FFF1C4 58%,#B8892A 76%,#F1D58A 100%);
+
+    --fs-12:.75rem; --fs-14:.875rem; --fs-16:1rem; --fs-20:1.25rem; --fs-24:1.5rem; --fs-32:2rem; --fs-48:3rem;
+    --fs-display:clamp(4rem,13vw,11rem);
+
+    --sp-8:.5rem; --sp-16:1rem; --sp-24:1.5rem; --sp-32:2rem; --sp-48:3rem; --sp-64:4rem;
+    --r-sm:6px; --r-full:999px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+
+    --serif:"Bodoni Moda", Didot, Georgia, serif;
+    --sans:"Instrument Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-snap-type:y proximity;scroll-behavior:smooth;background:var(--black)}
+  body{font-family:var(--sans);font-size:var(--fs-16);line-height:1.6;color:var(--text);background:var(--black);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold-pale);outline-offset:4px;border-radius:var(--r-sm)}
+  .wrap{width:min(1200px,100% - 3rem);margin-inline:auto}
+  .metal{background:var(--metal);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .slide{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative;display:flex;align-items:center;padding:var(--sp-64) 0;overflow:hidden}
+  .slide-title{font-family:var(--serif);font-weight:400;font-size:var(--fs-48);line-height:1.1;letter-spacing:-.01em;max-width:16ch}
+  .slide-lead{color:var(--muted);max-width:44ch;margin-top:var(--sp-16)}
+
+  .bar{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s var(--ease);background:linear-gradient(180deg,rgba(14,12,11,.8),rgba(14,12,11,0))}
+  .bar.solid{background:rgba(14,12,11,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:var(--serif);font-size:var(--fs-24);text-decoration:none;letter-spacing:.02em}
+  .logo b{font-weight:400;color:var(--gold)}
+  .bar nav ul{display:flex;gap:var(--sp-32);list-style:none}
+  .bar nav a{display:inline-block;padding-block:var(--sp-16);text-decoration:none;color:var(--muted);font-size:var(--fs-14);transition:color .2s var(--ease)}
+  .bar nav a:hover,.bar nav a[aria-current="true"]{color:var(--gold-pale)}
+
+  .dots{position:fixed;right:var(--sp-24);top:50%;transform:translateY(-50%);z-index:20;list-style:none;display:grid;gap:var(--sp-8)}
+  .dots a{display:flex;align-items:center;justify-content:flex-end;gap:var(--sp-8);width:44px;height:44px;text-decoration:none;font-size:var(--fs-12);color:var(--muted);font-variant-numeric:tabular-nums}
+  .dots a::after{content:"";width:6px;height:6px;border-radius:var(--r-full);background:var(--muted);transition:all .25s var(--ease)}
+  .dots a span{opacity:0;transition:opacity .2s var(--ease)}
+  .dots a[aria-current="true"]{color:var(--gold-pale)}
+  .dots a[aria-current="true"]::after{height:24px;background:var(--gold)}
+  .dots a[aria-current="true"] span,.dots a:hover span{opacity:1}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-8);min-height:48px;padding:0 var(--sp-24);border-radius:var(--r-full);font:600 var(--fs-16) var(--sans);text-decoration:none;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+  .btn-main{background:var(--metal);background-size:200% 100%;color:#1A1208;transition:background-position .4s var(--ease)}
+  .btn-main:hover{background-position:100% 0}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--gold)}
+
+  .hero{background:radial-gradient(50% 60% at 20% 60%,rgba(94,15,23,.45) 0%,transparent 70%),var(--black)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:var(--fs-display);line-height:.9;letter-spacing:-.03em}
+  .hero h1 small{display:block;font-family:var(--sans);font-size:var(--fs-20);letter-spacing:0;color:var(--muted);margin-top:var(--sp-24);line-height:1.4;max-width:30ch}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:var(--sp-16);margin-top:var(--sp-48)}
+  .ticker{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--line);font-size:var(--fs-14);color:var(--muted);text-decoration:none;background:rgba(14,12,11,.5)}
+  .ticker .wrap{display:flex;gap:var(--sp-32);align-items:center;height:56px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ticker .wrap::-webkit-scrollbar{display:none}
+  .ticker b{font-family:var(--serif);font-weight:500;font-size:var(--fs-16);color:var(--text);margin-left:var(--sp-8);font-variant-numeric:tabular-nums}
+  .ticker b.up{color:var(--gold-pale)} .ticker b.down{color:#E07A7A}
+  .ticker .tick-live{display:inline-flex;align-items:center;gap:var(--sp-8);color:var(--gold-pale)}
+  .ticker .tick-live::before{content:"";width:8px;height:8px;border-radius:var(--r-full);background:#4CC26A}
+  .ticker .tick-src{margin-left:auto}
+  .ticker:hover b{color:var(--gold-pale)}
+
+  .hero-photo{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:60% 50%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%);opacity:.92}
+  .hero .wrap{position:relative;z-index:1}
+  @media (prefers-reduced-motion:no-preference){
+    .hero-photo{animation:zoom 2.4s var(--ease) both}
+    @keyframes zoom{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:.92}}
+    .metal{animation:sheen 9s ease-in-out infinite alternate}
+    @keyframes sheen{to{background-position:100% 0}}
+  }
+
+  .prices{background:var(--black-2)}
+  .prices .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--sp-64);align-items:center}
+  .board{border-top:1px solid var(--gold)}
+  .board table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .board caption{text-align:left;font-size:var(--fs-14);color:var(--muted);padding:var(--sp-16) 0}
+  .board th{font:500 var(--fs-12) var(--sans);color:var(--muted);text-align:right;padding:var(--sp-8) 0}
+  .board th:first-child{text-align:left}
+  .board td{padding:var(--sp-16) 0;border-bottom:1px solid var(--line);text-align:right;font-family:var(--serif);font-size:var(--fs-24)}
+  .board td:first-child{text-align:left;font-family:var(--sans);font-size:var(--fs-16);font-weight:500}
+  .board td.up{color:var(--gold-pale)}
+  .board td.down{color:#E07A7A}
+  .board td.flash{animation:flash .6s var(--ease)}
+  @keyframes flash{from{background:rgba(212,169,60,.18)}to{background:transparent}}
+  .board .live{display:inline-flex;align-items:center;gap:var(--sp-8);color:var(--gold-pale);margin-right:var(--sp-16)}
+  .board .live::before{content:"";width:8px;height:8px;border-radius:var(--r-full);background:#4CC26A;box-shadow:0 0 0 4px rgba(76,194,106,.18)}
+  .board .note.error{color:#E07A7A}
+  .board .live[hidden]{display:none}
+  .board .note{font-size:var(--fs-14);color:var(--muted);margin-top:var(--sp-16)}
+
+  .showcase{background:var(--black)}
+  .showcase .head{display:flex;justify-content:space-between;align-items:end;gap:var(--sp-32);margin-bottom:var(--sp-48)}
+  .arrows{display:flex;gap:var(--sp-8)}
+  .arrows button{width:48px;height:48px;border-radius:var(--r-full);border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;display:grid;place-items:center;transition:border-color .2s var(--ease)}
+  .arrows button:hover{border-color:var(--gold)}
+  .arrows button:disabled{opacity:.35;cursor:default}
+  .rail{display:flex;gap:var(--sp-24);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none;padding-left:max(1.5rem,(100% - 1200px)/2);padding-right:1.5rem;scroll-padding-left:max(1.5rem,(100% - 1200px)/2)}
+  .rail::-webkit-scrollbar{display:none}
+  .rail li{flex:0 0 min(320px,76vw);scroll-snap-align:start;min-width:0}
+  .card{display:block;text-decoration:none}
+  .ph{position:relative;aspect-ratio:4/5;border-radius:var(--r-sm);overflow:hidden;background:var(--black-2)}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s var(--ease),transform .6s var(--ease)}
+  .ph img.alt{opacity:0}
+  .card:hover .ph img.alt,.card:focus-visible .ph img.alt{opacity:1}
+  .card:hover .ph img{transform:scale(1.03)}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:var(--fs-24);margin-top:var(--sp-16);line-height:1.2}
+  .card p{color:var(--muted);font-size:var(--fs-14)}
+  .card .price{color:var(--text);margin-top:var(--sp-8);font-size:var(--fs-14)}
+  .card .price b{font-family:var(--serif);font-weight:500;font-size:var(--fs-20);color:var(--gold-pale);font-variant-numeric:tabular-nums}
+  .card .price span{color:var(--muted)}
+  .credit{color:var(--muted);font-size:var(--fs-12);margin-top:var(--sp-24)}
+
+  .gifts{background:var(--black-2)}
+  .gifts .wrap{display:block}
+  .gift-list{list-style:none;margin-top:var(--sp-48);border-top:1px solid var(--line)}
+  .gift-list li{display:grid;grid-template-columns:96px 1fr 1.4fr auto;gap:var(--sp-32);align-items:center;padding:var(--sp-24) 0;border-bottom:1px solid var(--line);transition:background .2s var(--ease)}
+  .gift-list li:hover{background:linear-gradient(90deg,rgba(94,15,23,.35),transparent)}
+  .gift-list h3{font-family:var(--serif);font-weight:400;font-size:var(--fs-32);line-height:1.2}
+  .gift-list p{color:var(--muted)}
+  .gift-list img{width:96px;height:72px;object-fit:cover;border-radius:var(--r-sm)}
+  .gift-link{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-pale);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--line);font-weight:500}
+  .gift-link:hover{text-decoration-color:var(--gold)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .services{background:linear-gradient(180deg,var(--black) 0%,#1E0709 100%)}
+  .services .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--sp-64);align-items:start}
+  .services ol{list-style:none;counter-reset:s}
+  .services li{display:grid;grid-template-columns:64px 1fr;gap:var(--sp-16);padding:var(--sp-24) 0;border-bottom:1px solid var(--line)}
+  .services li:first-child{border-top:1px solid var(--line)}
+  .services li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:var(--fs-24);color:var(--gold)}
+  .services h3{font-family:var(--serif);font-weight:400;font-size:var(--fs-24);line-height:1.2}
+  .services p{color:var(--muted);margin-top:var(--sp-8);max-width:48ch}
+
+  .visit{background:linear-gradient(90deg,rgba(94,15,23,.97) 0%,rgba(94,15,23,.9) 45%,rgba(94,15,23,.55) 100%),url(img/carsi.jpg) center/cover var(--bordeaux)}
+  .visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-64);align-items:center}
+  .visit dl{display:grid;gap:var(--sp-24);margin:var(--sp-32) 0 var(--sp-48)}
+  .visit dt{font-size:var(--fs-12);color:#D8B9B0}
+  .visit dd{font-size:var(--fs-20)}
+  .visit .slide-lead{color:#E3C9C1}
+  .map{aspect-ratio:1;border-radius:var(--r-full) var(--r-full) 0 0;overflow:hidden;border:1px solid var(--gold);background:#2A070B}
+  .map iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) sepia(.35) hue-rotate(-20deg) contrast(.9)}
+  .foot{position:absolute;left:0;right:0;bottom:var(--sp-24);font-size:var(--fs-14);color:#D8B9B0}
+  .foot .wrap{display:flex;justify-content:space-between;gap:var(--sp-16)}
+
+  .wa{position:fixed;right:var(--sp-24);bottom:var(--sp-24);z-index:30;width:56px;height:56px;border-radius:var(--r-full);background:var(--metal);background-size:200% 100%;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+
+  @media (prefers-reduced-motion:no-preference){
+    .hero h1,.hero .actions{animation:in .9s var(--ease) both}
+    .hero .actions{animation-delay:.25s}
+    @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  }
+
+  @media (max-width:960px){
+    html{scroll-snap-type:none}
+    .slide{min-height:auto;padding:calc(72px + var(--sp-48)) 0 var(--sp-64)}
+    .hero{min-height:100svh}
+    .hero .wrap,.prices .wrap,.services .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+    .hero-photo{width:100%;height:50%;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%);opacity:.75}
+    .hero{justify-content:flex-end!important}
+    .hero .wrap{padding-top:40vh}
+    .hero{flex-direction:column;justify-content:center}
+    .bar nav,.dots{display:none}
+    .showcase .head{flex-direction:column;align-items:start}
+    .gift-list li{grid-template-columns:72px minmax(0,1fr);gap:var(--sp-8) var(--sp-16)}
+    .gift-list img{width:72px;height:72px;grid-row:span 3}
+    .gift-list h3{font-size:var(--fs-24)}
+    .visit{flex-direction:column}
+    .foot{position:static;margin-top:var(--sp-48);width:100%;padding-bottom:var(--sp-64)}
+    .ticker{position:static;width:100%;margin-top:var(--sp-48)}
+    .ticker .tick-src{display:none}
+    .ticker .wrap{padding-right:72px;width:100%;padding-left:1.5rem}
+  }
+  @media (max-width:560px){
+    .slide-title{font-size:var(--fs-32)}
+    .hero h1 small{font-size:var(--fs-16)}
+    .board td{font-size:var(--fs-16);padding-left:var(--sp-8);white-space:nowrap}
+    .board td:first-child{white-space:normal;padding-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="logo" href="#giris">Kocabaş <b>Gold</b></a>
+    <nav aria-label="Ana menü">
+      <ul>
+        <li><a href="#fiyatlar">Fiyatlar</a></li>
+        <li><a href="#vitrin">Vitrin</a></li>
+        <li><a href="#hediye">Hediye</a></li>
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#ziyaret">Ziyaret</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<ol class="dots" aria-label="Slaytlar">
+  <li><a href="#giris" aria-label="Giriş" aria-current="true"><span>01</span></a></li>
+  <li><a href="#fiyatlar" aria-label="Fiyatlar"><span>02</span></a></li>
+  <li><a href="#vitrin" aria-label="Vitrin"><span>03</span></a></li>
+  <li><a href="#hediye" aria-label="Hediye rehberi"><span>04</span></a></li>
+  <li><a href="#hizmetler" aria-label="Hizmetler"><span>05</span></a></li>
+  <li><a href="#ziyaret" aria-label="Ziyaret"><span>06</span></a></li>
+</ol>
+
+<main>
+  <section class="slide hero" id="giris" aria-labelledby="t1">
+    <img class="hero-photo" src="img/hero.jpg" alt="Siyah zemin üzerinde iki altın yüzük" fetchpriority="high">
+    <div class="wrap">
+      <div>
+        <h1 id="t1"><span class="metal">Kocabaş</span>
+          <small>Kapalıçarşı'da altın, pırlanta ve ziynet. Görün, tartın, günün fiyatından alın.</small>
+        </h1>
+        <div class="actions">
+          <a class="btn btn-main" href="https://wa.me/90XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp'tan fiyat sorun</a>
+          <a class="btn btn-ghost" href="#vitrin">Vitrini gezin</a>
+        </div>
+      </div>
+    </div>
+    <a class="ticker" href="#fiyatlar" aria-label="Canlı altın fiyatları, tüm liste için tıklayın">
+      <div class="wrap">
+        <span class="tick-live">Canlı</span>
+        <span>Gram <b data-t="KULCEALTIN">—</b></span>
+        <span>22 ayar <b data-t="AYAR22">—</b></span>
+        <span>Çeyrek <b data-t="CEYREK_YENI">—</b></span>
+        <span>Tam <b data-t="TEK_YENI">—</b></span>
+        <span class="tick-src">Harem Altın satış fiyatı, ₺</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="slide prices" id="fiyatlar" aria-labelledby="t2">
+    <div class="wrap">
+      <div>
+        <h2 class="slide-title" id="t2">Bugünkü altın fiyatları</h2>
+        <p class="slide-lead">Fiyatlar gün içinde değişir. Almadan önce dükkânı arayın ya da WhatsApp'tan sorun.</p>
+      </div>
+      <div class="board">
+        <table>
+          <caption><span class="live" id="live" hidden></span><span id="board-date">—</span></caption>
+          <thead><tr><th scope="col">Cins</th><th scope="col">Alış</th><th scope="col">Satış</th></tr></thead>
+          <tbody id="price-rows">
+            <tr data-kod="KULCEALTIN"><td>Gram altın (24 ayar)</td><td>—</td><td>—</td></tr>
+            <tr data-kod="ALTIN"><td>Has altın</td><td>—</td><td>—</td></tr>
+            <tr data-kod="AYAR22"><td>22 ayar (gr)</td><td>—</td><td>—</td></tr>
+            <tr data-kod="CEYREK_YENI"><td>Çeyrek</td><td>—</td><td>—</td></tr>
+            <tr data-kod="YARIM_YENI"><td>Yarım</td><td>—</td><td>—</td></tr>
+            <tr data-kod="TEK_YENI"><td>Tam</td><td>—</td><td>—</td></tr>
+            <tr data-kod="ATA_YENI"><td>Ata lira</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="note" id="price-status" role="status">Canlı fiyatlar yükleniyor…</p>
+        <p class="note">Kaynak: Harem Altın, ₺. Dükkânda satış fiyatı farklı olabilir; almadan önce sorun.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide showcase" id="vitrin" aria-labelledby="t3" style="display:block;padding-top:calc(72px + var(--sp-48))">
+    <div class="wrap head">
+      <div>
+        <h2 class="slide-title" id="t3">Vitrinde neler var</h2>
+        <p class="slide-lead">Her parçanın ayarını ve gramını yazıyoruz. Aradığınızı bulamazsanız ölçünüze göre yaptırıyoruz.</p>
+      </div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Önceki parça"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" id="next" aria-label="Sonraki parça"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <ul class="rail" id="rail" tabindex="0" aria-label="Ürünler">
+      <li><a class="card" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20burma%20ve%20zincir%20bilezik%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+        <div class="ph"><img src="img/bilezik.jpg" alt="Zincir altın bilezik" loading="lazy"><img class="alt" src="img/bilezik-2.jpg" alt="" loading="lazy"></div>
+        <h3>Burma ve zincir bilezik</h3><p>22 ayar, 10–40 gr</p><p class="price"><b data-p="AYAR22">—</b> ₺ / gr <span>bugün</span></p></a></li>
+      <li><a class="card" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20alyans%20ve%20y%C3%BCz%C3%BCk%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+        <div class="ph"><img src="img/yuzuk-2.jpg" alt="Kumaş üzerinde iki altın alyans" loading="lazy"><img class="alt" src="img/yuzuk.jpg" alt="" loading="lazy"></div>
+        <h3>Alyans ve yüzük</h3><p>14 ve 22 ayar, ölçünüze göre</p><p class="price"><b data-p="AYAR22">—</b> ₺ / gr <span>bugün</span></p></a></li>
+      <li><a class="card" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20zincir%20kolye%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+        <div class="ph"><img src="img/kolye.jpg" alt="Siyah zeminde altın zincir" loading="lazy"><img class="alt" src="img/kolye-2.jpg" alt="" loading="lazy"></div>
+        <h3>Zincir kolye</h3><p>Gurmet, Singapur, ince zincir</p><p class="price"><b data-p="AYAR22">—</b> ₺ / gr <span>bugün</span></p></a></li>
+      <li><a class="card" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20%C3%A7eyrek%20alt%C4%B1n%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+        <div class="ph"><img src="img/ziynet.jpg" alt="Üst üste dizilmiş altın sikkeler" loading="lazy"><img class="alt" src="img/ziynet-2.jpg" alt="" loading="lazy"></div>
+        <h3>Çeyrek altın</h3><p>Yeni basım, darphane ambalajlı</p><p class="price"><b data-p="CEYREK_YENI">—</b> ₺ / adet <span>bugün</span></p></a></li>
+      <li><a class="card" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20p%C4%B1rlanta%20y%C3%BCz%C3%BCk%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+        <div class="ph"><img src="img/pirlanta.jpg" alt="Siyah kumaş üzerinde pırlanta yüzük" loading="lazy"><img class="alt" src="img/pirlanta-2.jpg" alt="" loading="lazy"></div>
+        <h3>Pırlanta yüzük</h3><p>Sertifikalı taş, beyaz altın</p><p class="price"><span>Fiyat için sorun</span></p></a></li>
+    </ul>
+    <p class="wrap credit">Fiyatlar Harem Altın satış fiyatıdır; işçilik ayrıca hesaplanır.</p>
+  </section>
+
+  <section class="slide gifts" id="hediye" aria-labelledby="t35">
+    <div class="wrap">
+      <h2 class="slide-title" id="t35">Ne için bakıyorsunuz?</h2>
+      <p class="slide-lead">Vesileyi seçin, size uygun parçaları ve günün fiyatını WhatsApp'tan gönderelim.</p>
+      <ul class="gift-list">
+        <li>
+          <img src="img/yuzuk-2.jpg" alt="Altın alyanslar" loading="lazy">
+          <h3>Düğün ve nişan</h3>
+          <p>Takı seti, burma bilezik, çeyrek ve yarım altın, alyans</p>
+          <a class="gift-link" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20d%C3%BC%C4%9F%C3%BCn/ni%C5%9Fan%20tak%C4%B1s%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan sorun<span class="sr-only">: Düğün ve nişan</span></a>
+        </li>
+        <li>
+          <img src="img/ziynet.jpg" alt="Çeyrek altınlar" loading="lazy">
+          <h3>Yeni doğan</h3>
+          <p>Çeyrek altın, nazarlı bebek altını, isimli künye</p>
+          <a class="gift-link" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20yeni%20do%C4%9Fan%20hediyesi%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan sorun<span class="sr-only">: Yeni doğan</span></a>
+        </li>
+        <li>
+          <img src="img/yildonumu.jpg" alt="Taşlı altın yüzükler" loading="lazy">
+          <h3>Yıl dönümü</h3>
+          <p>Tektaş, pırlanta kolye, isim ve tarih gravürlü yüzük</p>
+          <a class="gift-link" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20y%C4%B1l%20d%C3%B6n%C3%BCm%C3%BC%20hediyesi%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan sorun<span class="sr-only">: Yıl dönümü</span></a>
+        </li>
+        <li>
+          <img src="img/ziynet-2.jpg" alt="Altın külçeler" loading="lazy">
+          <h3>Birikim</h3>
+          <p>Gram altın, Ata lira, tam altın; günün fiyatından</p>
+          <a class="gift-link" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20birikim%20i%C3%A7in%20alt%C4%B1n%20almak%20istiyorum%2C%20fiyat%20alabilir%20miyim%3F" target="_blank" rel="noopener">WhatsApp'tan sorun<span class="sr-only">: Birikim</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide services" id="hizmetler" aria-labelledby="t4">
+    <div class="wrap">
+      <div>
+        <h2 class="slide-title" id="t4">Altınınızı gözünüzün önünde tartıyoruz</h2>
+        <p class="slide-lead">Satıştan sonra da buradayız. Bozdurma, değişim ve tamir için aynı tezgâha gelin.</p>
+      </div>
+      <ol>
+        <li><div><h3>Ayar ve gram belgesi</h3><p>Aldığınız her parçanın ayarı ve gramı faturada yazılı olur.</p></div></li>
+        <li><div><h3>Eski altın bozdurma</h3><p>Elinizdeki altını günün fiyatından alır, isterseniz yeni parçayla değiştiririz.</p></div></li>
+        <li><div><h3>Ölçüye göre yapım</h3><p>Yüzük ölçüsü, isim kolye, alyans gravürü atölyemizde hazırlanır.</p></div></li>
+        <li><div><h3>Randevuyla özel görüşme</h3><p>Pırlanta ya da düğün alışverişi için saat ayırın, sizi beklemeden karşılayalım. <a class="gift-link" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20d%C3%BCkk%C3%A2nda%20g%C3%B6r%C3%BC%C5%9Fmek%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">Randevu isteyin</a></p></div></li>
+        <li><div><h3>Tamir ve temizlik</h3><p>Kopan zincir, gevşeyen taş, kararan bilezik; hepsini yeniliyoruz.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide visit" id="ziyaret" aria-labelledby="t5">
+    <div class="wrap">
+      <div>
+        <h2 class="slide-title" id="t5">Çarşıda bizi bulun</h2>
+        <p class="slide-lead">Kapalıçarşı'nın içindeyiz. Kapıdan girince yol tarifi için bizi arayın.</p>
+        <dl>
+          <div><dt>Adres</dt><dd>[Sokak ve dükkân no], Kapalıçarşı, Fatih / İstanbul</dd></div>
+          <div><dt>Çalışma saatleri</dt><dd>[Pazartesi–Cumartesi 09:00–19:00, Pazar kapalı]</dd></div>
+          <div><dt>Telefon</dt><dd><a href="tel:+90XXXXXXXXXX">[+90 XXX XXX XX XX]</a></dd></div>
+        </dl>
+        <a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&query=Kocaba%C5%9F+Gold+Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1" target="_blank" rel="noopener">Haritada yol tarifi alın</a>
+      </div>
+      <div class="map">
+        <iframe title="Kapalıçarşı haritası" loading="lazy" src="https://www.google.com/maps?q=Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1,%20Fatih,%20%C4%B0stanbul&output=embed"></iframe>
+      </div>
+    </div>
+    <div class="foot"><div class="wrap"><span>© <span id="yil"></span> Kocabaş Gold</span><a href="#giris">Başa dön</a></div></div>
+  </section>
+</main>
+
+<a class="wa" href="https://wa.me/90XXXXXXXXXX" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#1A1208" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.300 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>
+</a>
+
+<script src="js/socket.io.min.js"></script>
+<script>
+  const now = new Date();
+  document.getElementById('yil').textContent = now.getFullYear();
+  document.getElementById('board-date').textContent =
+    now.toLocaleDateString('tr-TR', { day:'numeric', month:'long', year:'numeric', weekday:'long' });
+
+  const bar = document.getElementById('bar');
+  const onScroll = () => bar.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+  const links = [...document.querySelectorAll('.dots a, .bar nav a')];
+  const slideObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'));
+    });
+  }, { threshold: 0.55 });
+  document.querySelectorAll('.slide').forEach(s => slideObserver.observe(s));
+
+  const rail = document.getElementById('rail'), prev = document.getElementById('prev'), next = document.getElementById('next');
+  const step = () => rail.querySelector('li').getBoundingClientRect().width + 24;
+  prev.onclick = () => rail.scrollBy({ left: -step(), behavior: 'smooth' });
+  next.onclick = () => rail.scrollBy({ left: step(), behavior: 'smooth' });
+  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } });
+  const sync = () => { prev.disabled = rail.scrollLeft < 8; next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; };
+  rail.addEventListener('scroll', sync, { passive:true }); addEventListener('resize', sync); sync();
+
+  // Canlı fiyatlar: Harem Altın yayını
+  (() => {
+    const rows = {}; document.querySelectorAll('#price-rows tr').forEach(tr => rows[tr.dataset.kod] = tr);
+    const status = document.getElementById('price-status'), live = document.getElementById('live');
+    const tl = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmt = v => (v === undefined || v === null || v === '' || isNaN(+v)) ? '—' : tl.format(+v);
+    const setCell = (td, val, dir) => {
+      const text = fmt(val); if (td.textContent === text) return;
+      td.textContent = text;
+      td.classList.remove('up','down','flash'); void td.offsetWidth;
+      if (dir === 'up' || dir === 'down') td.classList.add(dir, 'flash');
+    };
+    let lastUpdate = 0;
+    const render = data => {
+      for (const kod in rows) {
+        const d = data[kod]; if (!d) continue;
+        const [, al, sat] = rows[kod].children;
+        setCell(al, d.alis, d.dir && d.dir.alis_dir);
+        setCell(sat, d.satis, d.dir && d.dir.satis_dir);
+      }
+      document.querySelectorAll('[data-p]').forEach(b => { const d = data[b.dataset.p]; if (d) b.textContent = fmt(d.satis); });
+      document.querySelectorAll('[data-t]').forEach(b => {
+        const d = data[b.dataset.t]; if (!d) return;
+        const text = fmt(d.satis); if (b.textContent === text) return;
+        b.textContent = text; b.classList.remove('up','down');
+        const dir = d.dir && d.dir.satis_dir; if (dir === 'up' || dir === 'down') b.classList.add(dir);
+      });
+      lastUpdate = Date.now();
+      live.hidden = false; live.textContent = 'Canlı';
+      status.classList.remove('error');
+      status.textContent = 'Son güncelleme: ' + new Date().toLocaleTimeString('tr-TR', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    };
+    const fail = () => {
+      live.hidden = true; status.classList.add('error');
+      status.textContent = lastUpdate ? 'Canlı bağlantı koptu, yeniden bağlanıyor. Gösterilen fiyatlar ' + new Date(lastUpdate).toLocaleTimeString('tr-TR', { hour:'2-digit', minute:'2-digit' }) + ' itibarıyla.'
+                                      : 'Canlı fiyatlar şu an alınamıyor. Güncel fiyat için dükkânı arayın.';
+    };
+    if (typeof io !== 'function') { fail(); return; }
+    const sock = io('wss://hrmsocketonly.haremaltin.com:443', { transports: ['websocket'], reconnectionDelayMax: 10000 });
+    sock.on('price_changed', m => m && m.data && render(m.data));
+    sock.on('connect_error', fail);
+    sock.on('disconnect', fail);
+    setTimeout(() => { if (!lastUpdate) fail(); }, 12000);
+  })();
+</script>
+</body>
+</html>
