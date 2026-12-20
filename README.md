@@ -24,3 +24,6 @@ Tüm fotoğraflar Unsplash Lisansı ile (ücretsiz, ticari kullanım serbest):
 ## Video
 - video/hero.mp4: Ali Usman, Pexels Lisansı (ücretsiz, ticari kullanım serbest) — https://www.pexels.com/video/elegant-woman-wearing-luxury-jewelry-indoors-31405445/
 - video/pirlanta.mp4: Pexels Lisansı (ücretsiz, ticari kullanım serbest) — https://www.pexels.com/video/elegant-diamond-rings-reflecting-light-34369898/
+
+## Müzik
+- ses/muzik.mp3: "Gymnopedie No 1" — Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)
