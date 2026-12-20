@@ -567,8 +567,11 @@
     const kapat = () => { durum(false); sol(0, () => a.pause()); };
     b.addEventListener('click', e => { e.stopPropagation(); const on = b.getAttribute('aria-pressed') !== 'true';
       try { localStorage.setItem(KEY, on ? 'acik' : 'kapali'); } catch {} on ? ac() : kapat(); });
-    const ilk = e => { removeEventListener('pointerdown', ilk, true); removeEventListener('keydown', ilk, true); if (e.target.closest && e.target.closest('#muzik')) return; if (pref !== 'kapali' && a.paused) ac(); };
-    addEventListener('pointerdown', ilk, true); addEventListener('keydown', ilk, true);
+    // iPhone Safari sesi yalnız gerçek dokunuşun bitişinde (touchend/click) izin verir; pointerdown yetmez
+    const OLAY = ['touchend', 'click', 'keydown'];
+    const ilk = e => { if (e.target.closest && e.target.closest('#muzik')) return; if (pref === 'kapali' || !a.paused) return;
+      a.volume = 0; a.play().then(() => { OLAY.forEach(o => removeEventListener(o, ilk, true)); durum(true); sol(HEDEF); }).catch(() => {}); };
+    OLAY.forEach(o => addEventListener(o, ilk, true));
     document.addEventListener('visibilitychange', () => { if (b.getAttribute('aria-pressed') !== 'true') return; document.hidden ? a.pause() : a.play().catch(() => {}); });
   })();
   // Açılış sahnesi
