@@ -322,7 +322,7 @@
 <main>
   <section class="acilis" id="acilis" aria-label="Kocabaş Gold">
     <div class="sabit" id="acilis-sabit">
-      <video id="acilis-video" autoplay muted loop playsinline preload="auto" poster="img/pirlanta-poster.jpg" aria-label="Siyah zeminde dönen pırlanta yüzükler"><source src="video/pirlanta.mp4" type="video/mp4"></video>
+      <video id="acilis-video" autoplay muted loop playsinline preload="auto" poster="img/pirlanta-poster.jpg" aria-label="Siyah zeminde dönen pırlanta yüzükler"><source src="video/pirlanta-genis.mp4" type="video/mp4" media="(min-aspect-ratio: 1/1)"><source src="video/pirlanta.mp4" type="video/mp4"></video>
       <div class="karart"></div>
       <div class="yazi" id="acilis-yazi">
         <h1 aria-label="Kocabaş">KOCABAŞ</h1>
@@ -581,6 +581,7 @@
     h.innerHTML = [...h.textContent].map((c, i) => `<span aria-hidden="true" style="animation-delay:${(i * 0.08).toFixed(2)}s,${(1.2 + i * 0.08).toFixed(2)}s">${c}</span>`).join('');
     requestAnimationFrame(() => kok.classList.add('basla'));
     const v = document.getElementById('acilis-video'), y = document.getElementById('acilis-yazi'), sb = document.getElementById('acilis-sabit'), as = document.getElementById('acilis-asagi');
+    if (innerWidth >= innerHeight) v.poster = 'img/pirlanta-poster-genis.jpg';
     if (az) { v.removeAttribute('autoplay'); v.pause(); }
     const karis = (a, b, t) => a + (b - a) * t, ez = t => 1 - Math.pow(1 - t, 3);
     const c1 = [11,10,8], c2 = [251,248,243];
@@ -593,7 +594,7 @@
       if (az) return;
       // 0–.45: pırlantaya yaklaş, yazı yukarı kaçar · .45–1: video kemere küçülür, zemin beja döner
       const a = ez(Math.min(1, p / .5)), b = ez(Math.max(0, (p - .5) / .5));
-      const sc = karis(1, 1.35, a) * karis(1, .85, b); v.style.transform = `scale(${sc})`;
+      const sc = karis(1, 1.18, a) * karis(1, .85, b); v.style.transform = `scale(${sc})`;
       // kemer: ekranda W genişlik, W*1.3 yükseklik; clip-path dönüşümden önce uygulandığı için ölçeğe bölünür
       const W = Math.min(innerWidth * .78, innerHeight * .56), HH = Math.min(W * 1.3, innerHeight * .8);
       const ix = karis(0, (innerWidth - W) / 2 / sc + innerWidth / 2 * (1 - 1 / sc), b), iy = karis(0, (innerHeight - HH) / 2 / sc + innerHeight / 2 * (1 - 1 / sc), b);
